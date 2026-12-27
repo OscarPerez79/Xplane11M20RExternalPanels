@@ -1,3 +1,7 @@
+#define LIN 1
+#define IBM 0
+#define APL 0
+
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
