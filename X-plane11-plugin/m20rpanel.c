@@ -19,6 +19,11 @@
 #define FIFO_PATH "/tmp/xplane_datarefs.fifo"
 #define MAX_DATAREFS 16
 
+/*
+
+sim/cockpit2/gauges/indicators/airspeed_kts_pilot
+*/
+
 /* ========== Estructures globals ========== */
 typedef struct {
     XPLMDataRef ref;
@@ -112,7 +117,7 @@ static float flight_loop_callback(
         }
     }
 
-    return 1.0f;  /* Executar cada 1 segon (freqüència inicial) */
+    return 0.15f;  /* Executar cada 0.15 segon (freqüència inicial) */
 }
 
 /* ========== Callbacks obligatoris del plugin ========== */
@@ -141,6 +146,11 @@ PLUGIN_API int XPluginStart(
     g_datarefs[2].name = "sim/flightmodel/position/elevation";
     g_datarefs[2].ref  = XPLMFindDataRef(g_datarefs[2].name);
     g_datarefs[2].type = 0;  /* float */
+    g_dataref_count++;
+    
+    g_datarefs[3].name = "sim/cockpit2/gauges/indicators/airspeed_kts_pilot";
+    g_datarefs[3].ref  = XPLMFindDataRef(g_datarefs[3].name);
+    g_datarefs[3].type = 0;  /* float */
     g_dataref_count++;
 
     /* --- Registrar flight loop --- */
